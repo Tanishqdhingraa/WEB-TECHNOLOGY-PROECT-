@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>ComicGalaxy Store</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+            <div class="brand">
+<img src="https://cdn-icons-png.flaticon.com/512/720/720283.png" alt="Galaxy Logo"
+    style="height:40px; border-radius:6px;">
+                ComicGalaxy Store
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="browse.html">Explore Comics</a>
+                <a href="cart.html">My Shelf (<span id="cart-count">0</span>)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="header-hero">
+            <div class="hero-carousel" id="hero-carousel">
+                <!-- Slides will be inserted by JS -->
+            </div>
+        </section>
+
+        <!-- Recently Launched -->
+        <section class="section" id="new-releases">
+            <h2>Latest Launches</h2>
+            <div class="grid grid-cols-3" id="new-grid"></div>
+        </section>
+
+        <!-- Reader's Favorites -->
+        <section class="section" id="popular-series">
+            <h2>Fan Favorites</h2>
+            <div class="grid grid-cols-4" id="popular-grid"></div>
+        </section>
+
+        <!-- Featured Publishers -->
+        <section class="section">
+            <h2>Featured Publishers</h2>
+            <div class="grid grid-cols-3" id="publisher-grid"></div>
+        </section>
+
+    </main>
+
+    <footer class="container footer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px">
+            <div>© ComicGalaxy Store | 2025</div>
+            <div class="small">Designed with Web Technologies — Educational Demo</div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            HomeUI.init();
+            CartUI.renderCount();
+        });
+    </script>
+
+</body>
+
+</html>

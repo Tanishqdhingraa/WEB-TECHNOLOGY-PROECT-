@@ -1,0 +1,256 @@
+/* ✨ Synthwave Neon Theme - ComicVerse Hub */
+
+:root {
+    --accent: #9D4EDD;
+    /* Purple neon */
+    --accent-alt: #0FF0FC;
+    /* Cyan neon */
+    --bg-top: #050014;
+    --bg-bottom: #0B0024;
+    --muted: #8A8CB3;
+    --glass: rgba(255, 255, 255, 0.05);
+    --radius: 12px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: #E9DBFF;
+}
+
+/* Glow text */
+a,
+.btn,
+.brand {
+    color: var(--accent-alt);
+    text-shadow: 0 0 8px var(--accent-alt);
+}
+
+a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent);
+}
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(20, 0, 40, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 0;
+    animation: fadeDown 0.7s ease;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar .brand {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+}
+
+/* Hero Section */
+.header-hero {
+    padding: 30px 0;
+}
+
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    height: 360px;
+    background: linear-gradient(90deg, #1a0033, #001a33);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 32px;
+    opacity: 0;
+    transition: opacity 0.7s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+/* Cards */
+.card,
+.zoom-wrap {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.06);
+    transition: transform .3s ease, box-shadow .3s ease;
+    border-radius: 12px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 28px rgba(144, 0, 255, 0.5);
+}
+
+/* Card images */
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+}
+
+/* 🌟 Classy Neon Buttons */
+.btn {
+    cursor: pointer;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #fff;
+
+    background: linear-gradient(135deg, var(--accent) 0%, #6a00b9 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    text-shadow: 0 0 10px var(--accent-alt);
+
+    box-shadow:
+        0 0 12px rgba(157, 78, 221, 0.5),
+        inset 0 0 12px rgba(255, 255, 255, 0.08);
+
+    transition: transform .25s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+}
+
+/* Hover glow */
+.btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    background: linear-gradient(135deg, var(--accent-alt) 0%, #06c2ce 100%);
+    color: #000;
+
+    box-shadow:
+        0 0 22px var(--accent-alt),
+        0 0 40px rgba(0, 255, 255, 0.6);
+}
+
+/* Tap effect */
+.btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 18px var(--accent);
+}
+
+/* Inputs */
+.select,
+.search {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    color: #E9DBFF;
+    backdrop-filter: blur(5px);
+}
+
+/* Small text */
+.small {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Footer */
+.footer {
+    padding: 26px 0;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 50px;
+}
+
+/* Image Zoom */
+.zoom-wrap img {
+    transition: transform .35s ease, filter .35s ease;
+}
+
+.zoom-wrap:hover img {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 18px var(--accent-alt));
+}
+
+/* Logo glow pulse */
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px var(--accent-alt);
+    }
+
+    50% {
+        box-shadow: 0 0 16px var(--accent);
+    }
+}
+
+.navbar .brand:hover {
+    animation: glowPulse 1s infinite;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Responsive */
+@media (max-width:900px) {
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width:520px) {
+    .nav-links {
+        display: none;
+    }
+
+    .grid-cols-2,
+    .grid-cols-3,
+    .grid-cols-4 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}

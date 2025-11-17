@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>My Shelf — ComicGalaxy Store</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+            <div class="brand">ComicGalaxy Store</div>
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="browse.html">Explore Comics</a>
+                <a href="cart.html">My Shelf (<span id="cart-count">0</span>)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Items You Added</h2>
+            <div id="cart-items" style="margin-top:16px"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+                <div class="small">Demo project — no real payments.</div>
+                <div>
+                    <strong>Grand Total: $<span id="cart-total">0.00</span></strong>
+                    <button class="btn" id="checkout-btn">Place Order</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container footer">
+        <div>© 2025 ComicGalaxy Store</div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            CartUI.init();
+            CartUI.renderCount();
+        });
+    </script>
+</body>
+
+</html>
